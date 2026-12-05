@@ -215,6 +215,8 @@ class ModelSettingsPanel {
 				low: t('thinking.low'),
 				medium: t('thinking.medium'),
 				high: t('thinking.high'),
+				xhigh: t('thinking.xhigh'),
+				max: t('thinking.max'),
 			},
 			quotaTitle: t('quota.title'),
 			quotaIntro: t('quota.intro'),
@@ -777,7 +779,9 @@ class ModelSettingsPanel {
 				{ value: 'none', label: labels.thinkingOptions.none },
 				{ value: 'low', label: labels.thinkingOptions.low },
 				{ value: 'medium', label: labels.thinkingOptions.medium },
-				{ value: 'high', label: labels.thinkingOptions.high }
+				{ value: 'high', label: labels.thinkingOptions.high },
+				{ value: 'xhigh', label: labels.thinkingOptions.xhigh },
+				{ value: 'max', label: labels.thinkingOptions.max }
 			];
 
 			const filteredCustomModels = computed(() => {

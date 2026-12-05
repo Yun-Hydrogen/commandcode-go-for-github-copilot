@@ -12,7 +12,7 @@
  * OpenAI-compatible `reasoning_effort` field for models that advertise
  * reasoning capability.
  */
-export type ReasoningEffort = 'low' | 'medium' | 'high';
+export type ReasoningEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 
 export type ThinkingEffort = 'none' | ReasoningEffort;
 

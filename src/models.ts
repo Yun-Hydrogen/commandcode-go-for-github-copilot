@@ -10,7 +10,7 @@ import type { ModelDefinition, ThinkingCapability } from './types';
  * Standard capability set for reasoning models.
  */
 export const STANDARD_THINKING: ThinkingCapability = {
-	supportedEfforts: ['low', 'medium', 'high'] as const,
+	supportedEfforts: ['low', 'medium', 'high', 'xhigh', 'max'] as const,
 	defaultEffort: 'medium',
 	canDisable: true,
 };

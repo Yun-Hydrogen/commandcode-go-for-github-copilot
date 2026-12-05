@@ -37,6 +37,10 @@ const zh: Translations = {
 	'thinking.medium.desc': '推荐日常使用',
 	'thinking.high': '深度',
 	'thinking.high.desc': '深度推理，适合复杂任务',
+	'thinking.xhigh': '极高',
+	'thinking.xhigh.desc': '极高强度推理，适合极复杂任务',
+	'thinking.max': '最大',
+	'thinking.max.desc': '最大推理强度，作为兜底最高档',
 
 	// Models
 	'models.refreshInProgress': '正在刷新模型列表...',
@@ -188,6 +192,10 @@ const en: Translations = {
 	'thinking.medium.desc': 'Recommended for everyday use',
 	'thinking.high': 'Deep',
 	'thinking.high.desc': 'Deep reasoning for complex tasks',
+	'thinking.xhigh': 'X-High',
+	'thinking.xhigh.desc': 'Extra-high reasoning for very complex tasks',
+	'thinking.max': 'Max',
+	'thinking.max.desc': 'Maximum reasoning effort, used as the top fallback tier',
 
 	// Models
 	'models.refreshInProgress': 'Refreshing model list...',

@@ -19,6 +19,8 @@ const THINKING_OVERRIDES: readonly ThinkingOverride[] = [
 	'low',
 	'medium',
 	'high',
+	'xhigh',
+	'max',
 ];
 
 const MIN_CONTEXT_TOKENS = 1_000;
