@@ -150,7 +150,10 @@ export class CommandCodeChatProvider implements vscode.LanguageModelChatProvider
 	/** Re-fetch the remote catalog and return the refreshed rows. */
 	async reloadModelCatalog(): Promise<EditableModelRow[]> {
 		this.remoteModels.invalidate();
-		await this.remoteModels.getAvailableIds();
+		const ids = await this.remoteModels.getAvailableIds();
+		if (ids) {
+			await this.pruneStaleOverrides(ids);
+		}
 		this.onDidChangeLanguageModelChatInformationEmitter.fire();
 		return this.getEditableModels();
 	}
@@ -161,12 +164,35 @@ export class CommandCodeChatProvider implements vscode.LanguageModelChatProvider
 	 */
 	refreshModelPicker(): void {
 		this.remoteModels.invalidate();
-		void this.remoteModels.getAvailableIds().then((ids) => {
+		void this.remoteModels.getAvailableIds().then(async (ids) => {
 			if (ids) {
+				await this.pruneStaleOverrides(ids);
 				this.onDidChangeLanguageModelChatInformationEmitter.fire();
 			}
 		});
 		this.onDidChangeLanguageModelChatInformationEmitter.fire();
+	}
+
+	/**
+	 * Drop stored overrides for models that are no longer in the catalog and are
+	 * not user-defined custom models, so delisted models stop reappearing.
+	 */
+	private async pruneStaleOverrides(remoteIds: ReadonlySet<string>): Promise<void> {
+		const customIds = new Set(this.customModels.map((model) => model.id));
+		const next: ModelOverrideMap = {};
+		let changed = false;
+		for (const [id, override] of Object.entries(this.overrides)) {
+			if (remoteIds.has(id) || customIds.has(id)) {
+				next[id] = override;
+			} else {
+				changed = true;
+			}
+		}
+		if (!changed) {
+			return;
+		}
+		this.overrides = next;
+		await this.globalState.update(MODEL_OVERRIDES_KEY, this.overrides);
 	}
 
 	async prepareForDeactivate(): Promise<void> {

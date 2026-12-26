@@ -15,6 +15,7 @@
 - Migrate requests to the Command Code v1 API endpoints (`/v1/generate`, `/v1/billing/*`, `/v1/usage/summary`).
 - Send the official client `User-Agent: cli` and `x-session-id` headers so Go-plan requests are accepted.
 - Read rolling usage windows and request counts from the v1 quota response shape.
+- Drop delisted catalog models and their stored overrides once the catalog is refreshed, while keeping user-defined custom models.
 
 ### Build
 

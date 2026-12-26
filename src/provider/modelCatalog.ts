@@ -41,13 +41,15 @@ export function buildModelRows(
 			rows.push(toRow(createDefaultModelDefinition(id), false, overrides[id]));
 			seen.add(id);
 		}
-	}
-
-	// 3. Models that have overrides stored from previous sessions
-	for (const id of Object.keys(overrides)) {
-		if (!seen.has(id)) {
-			rows.push(toRow(createDefaultModelDefinition(id), false, overrides[id]));
-			seen.add(id);
+	} else {
+		// 3. Catalog unavailable: fall back to models with stored overrides so the
+		// picker is not empty. Once the catalog loads, entries missing from it are
+		// treated as delisted and dropped.
+		for (const id of Object.keys(overrides)) {
+			if (!seen.has(id)) {
+				rows.push(toRow(createDefaultModelDefinition(id), false, overrides[id]));
+				seen.add(id);
+			}
 		}
 	}
 
