@@ -125,7 +125,10 @@ export async function fetchAccountQuota(apiKey: string): Promise<AccountQuotaRes
 				(typeof sumObj.cost === 'string' || typeof sumObj.cost === 'number'
 					? sumObj.cost
 					: undefined);
-			requestCount = parseNumber(sumObj.requests) ?? parseNumber(sumObj.totalRequests);
+			requestCount =
+				parseNumber(sumObj.requests) ??
+				parseNumber(sumObj.totalRequests) ??
+				parseNumber(sumObj.totalCount);
 			tokenCount = parseNumber(sumObj.tokens) ?? parseNumber(sumObj.totalTokens);
 		}
 
@@ -143,8 +146,16 @@ export async function fetchAccountQuota(apiKey: string): Promise<AccountQuotaRes
 				? (monthlyCredits ?? 0) + (purchasedCredits ?? 0) + (freeCredits ?? 0)
 				: undefined);
 
-		const fiveHour = parseWindow(c.fiveHour || c['5hour'] || c.rolling5h);
-		const weekly = parseWindow(c.weekly || c.rollingWeekly);
+		const windowLimits =
+			creditsData.windowLimits && typeof creditsData.windowLimits === 'object'
+				? (creditsData.windowLimits as Record<string, unknown>)
+				: c.windowLimits && typeof c.windowLimits === 'object'
+					? (c.windowLimits as Record<string, unknown>)
+					: undefined;
+		const fiveHour = parseWindow(
+			windowLimits?.fiveHour || c.fiveHour || c['5hour'] || c.rolling5h,
+		);
+		const weekly = parseWindow(windowLimits?.weekly || c.weekly || c.rollingWeekly);
 
 		return {
 			success: true,

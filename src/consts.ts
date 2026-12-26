@@ -54,14 +54,21 @@ export const TOOLS_LIMIT = 128;
 
 // ---- Provider defaults ----
 
-/** Default Command Code Generate API base URL. */
-export const DEFAULT_BASE_URL = 'https://api.commandcode.ai/alpha';
+/** Default Command Code v1 API base URL. */
+export const DEFAULT_BASE_URL = 'https://api.commandcode.ai/v1';
+
+/** User-Agent sent by Command Code's official clients; required for the Go plan. */
+export const COMMAND_CODE_USER_AGENT = 'cli';
 
 /**
  * Command Code's current CLI protocol version. The API requires a CLI-version
- * header even when the caller is this VS Code extension.
+ * header even when the caller is this VS Code extension. Keep this at or above
+ * the minimum CLI version Command Code requires for the Go plan.
  */
-export const COMMAND_CODE_CLIENT_VERSION = '1.28.1';
+export const COMMAND_CODE_CLIENT_VERSION = '1.100.1';
+
+/** Header carrying the per-conversation session ID required by the Provider API. */
+export const SESSION_ID_HEADER = 'CommandCode-Session-Id';
 
 /** Sentinel thread ID accepted by the Generate API when VS Code provides none. */
 export const DEFAULT_THREAD_ID = '00000000-0000-0000-0000-000000000000';

@@ -821,7 +821,7 @@ class ModelSettingsPanel {
 			function formatTime(val) {
 				if (!val) return '';
 				try {
-					const date = new Date(val);
+					const date = new Date(/^\d+$/.test(String(val)) ? Number(val) : val);
 					if (isNaN(date.getTime())) return String(val);
 					return date.toLocaleString();
 				} catch {

@@ -22,7 +22,7 @@ function formatTime(val: string | undefined): string {
 		return '';
 	}
 	try {
-		const date = new Date(val);
+		const date = new Date(/^\d+$/u.test(val) ? Number(val) : val);
 		if (Number.isNaN(date.getTime())) {
 			return String(val);
 		}

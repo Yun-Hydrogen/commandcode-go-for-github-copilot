@@ -1,6 +1,11 @@
 import type { CancellationToken } from 'vscode';
 import { logger } from '../logger';
-import { DEFAULT_BASE_URL, COMMAND_CODE_CLIENT_VERSION } from '../consts';
+import {
+	DEFAULT_BASE_URL,
+	COMMAND_CODE_CLIENT_VERSION,
+	COMMAND_CODE_USER_AGENT,
+	SESSION_ID_HEADER,
+} from '../consts';
 import { safeStringify } from '../json';
 import type { ChatRequest, ChatToolCall, ChatUsage, StreamCallbacks } from '../types';
 import { createHttpError, formatRequestError, normalizeRequestError } from './error';
@@ -8,6 +13,8 @@ import { createHttpError, formatRequestError, normalizeRequestError } from './er
 export interface ClientOptions {
 	/** Optional extra headers attached to every request (e.g. `x-cmdc-zdr: 1`). */
 	extraHeaders?: Record<string, string>;
+	/** Per-conversation session ID sent as `CommandCode-Session-Id`. */
+	sessionId?: string;
 	/** Surface non-fatal request metadata in logs. */
 	debug?: boolean;
 }
@@ -89,8 +96,15 @@ export class CommandCodeClient {
 			'Content-Type': 'application/json',
 			Authorization: `Bearer ${this.apiKey}`,
 			Accept: 'text/event-stream',
+			'User-Agent': COMMAND_CODE_USER_AGENT,
 			'x-command-code-version': COMMAND_CODE_CLIENT_VERSION,
 			'x-cli-environment': 'production',
+			...(this.options.sessionId
+				? {
+						[SESSION_ID_HEADER]: this.options.sessionId,
+						'x-session-id': this.options.sessionId,
+					}
+				: {}),
 			...this.options.extraHeaders,
 		};
 	}

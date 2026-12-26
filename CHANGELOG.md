@@ -8,6 +8,14 @@
 - Add **Command Code Go: Model Settings**, a webview for editing each model's input context, output limit, vision support, thinking default, and visibility. Models discovered in the catalog are added with 1,000,000 input tokens and vision enabled.
 - Respect the smaller of the global `maxTokens` setting and the model's advertised output limit.
 
+### Fixes
+
+- Send the per-conversation `CommandCode-Session-Id` header on generation requests, as required by the Command Code Provider API from December 23, 2026.
+- Update the advertised CLI protocol version to `1.100.1` to stay above the Go-plan minimum (1.96.0).
+- Migrate requests to the Command Code v1 API endpoints (`/v1/generate`, `/v1/billing/*`, `/v1/usage/summary`).
+- Send the official client `User-Agent: cli` and `x-session-id` headers so Go-plan requests are accepted.
+- Read rolling usage windows and request counts from the v1 quota response shape.
+
 ### Build
 
 - Replace Bun-based scripts with npm scripts; add `package-lock.json`.

@@ -16,6 +16,7 @@ import {
 } from './convert';
 import { collectRequestConfig, getThreadId } from './context';
 import { getConfiguredThinkingEffort, type ModelConfigurationOptions } from './models';
+import { resolveSessionId } from './session';
 
 export interface PreparedChatRequest {
 	client: CommandCodeClient;
@@ -44,8 +45,10 @@ export async function prepareChatRequest({
 	}
 
 	const extraHeaders = getZdrEnabled() ? ZDR_HEADER : undefined;
+	const sessionId = resolveSessionId(options, messages);
 	const client = new CommandCodeClient(apiKey, {
 		extraHeaders,
+		sessionId,
 		debug: getDebugLoggingEnabled(),
 	});
 
@@ -87,7 +90,7 @@ export async function prepareChatRequest({
 	};
 
 	logger.debug(
-		`Prepared request: model=${request.params.model} messages=${chatMessages.length} tools=${tools?.length ?? 0} thinking=${thinkingEffort}`,
+		`Prepared request: model=${request.params.model} messages=${chatMessages.length} tools=${tools?.length ?? 0} thinking=${thinkingEffort} session=${sessionId}`,
 	);
 
 	return {
